@@ -1,3 +1,7 @@
+# type: ignore
+
+
+
 """
 Author: Vit Prochazka (3.2023)
 """
@@ -16,13 +20,14 @@ bl_info = {
 #pylint: disable=no-name-in-module
 #pylint: disable=assignment-from-no-return
 #pylint: disable=invalid-name
+
 import os
 import inspect
 import sys
 import subprocess
 import time
 import datetime
-import bpy
+import bpy                             # type: ignore[reportMissingModuleSource]
 from bpy.app.handlers import persistent
 
 ################################################################################
@@ -123,7 +128,7 @@ class WSPData(bpy.types.PropertyGroup):
 
 
 # MAIN PARENT PANEL
-class WSP_PT_ProjectPanel(bpy.types.Panel):
+
     """Project Manager Panel"""
     bl_space_type = 'VIEW_3D'
     bl_region_type = 'UI'
