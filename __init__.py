@@ -5,7 +5,7 @@ Author: Wiresoul (7.2026)
 bl_info = {
     "name": "WS Project Manager",
     "author": "Wiresoul",
-    "version": (5, 0, 0),
+    "version": (5, 0, 1),
     "blender": (5, 1, 2),
     "location": "View3D > Sidebar > WS Tools",
     "description": "Project creation, folder management, versioning",

@@ -7,8 +7,8 @@ import sys
 import subprocess
 import bpy                                                         #type: ignore
 
-def open_folder_in_explorer(filepath):
-    folder = os.path.dirname(bpy.path.abspath(filepath))
+def open_folder_in_explorer(folder):
+    
 
     if sys.platform.startswith("win"):
         os.startfile(folder)
@@ -28,8 +28,8 @@ class WspOpenBlendInExplorer(bpy.types.Operator):
         if not filepath:
             self.report({'WARNING'}, "File not saved yet")
             return {'CANCELLED'}
-        
-        open_folder_in_explorer(filepath)
+        folder = os.path.dirname(bpy.path.abspath(filepath))
+        open_folder_in_explorer(folder)
 
         return {"FINISHED"}
     
@@ -41,12 +41,12 @@ class WspOpenProjInExplorer(bpy.types.Operator):
 
     def execute(self, context):
         wsp = context.scene.wspData
-        filepath = wsp.wsp_project_path
+        filepath = wsp.current_project_root
         if not filepath:
             self.report({'WARNING'}, "Project not saved")
             return {'CANCELLED'}
-        
-        open_folder_in_explorer(filepath)
+        folder = bpy.path.abspath(filepath)
+        open_folder_in_explorer(folder)
 
         return {"FINISHED"}
 
@@ -75,4 +75,3 @@ def unregister_file_extras():
 
     bpy.utils.unregister_class(WSP_PT_FilePanel)
     bpy.utils.unregister_class(WspOpenBlendInExplorer)
-    

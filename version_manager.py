@@ -193,7 +193,7 @@ class WSV_PT_VersionPanel(bpy.types.Panel):
 
 
         # Commit comment input
-        layout.label(text="Commit Comment:")
+        layout.label(text="Version Comment:")
         layout.prop(wsv, "commit_comment", text="")
 
         # Buttons row
