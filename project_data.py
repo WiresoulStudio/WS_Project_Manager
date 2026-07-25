@@ -77,7 +77,7 @@ def create_folders (wsp_data) -> None:
         os.makedirs(os.path.join(base_path, "_Input"))
         os.makedirs(os.path.join(base_path, "_Ref"))
         os.makedirs(os.path.join(base_path, "Assets", "Audio", "Music"))
-        os.makedirs(os.path.join(base_path, "Assets", "Audio", "Sund"))
+        os.makedirs(os.path.join(base_path, "Assets", "Audio", "Sound"))
         os.makedirs(os.path.join(base_path, "Assets", "Textures", "HDRi"))
         os.makedirs(os.path.join(base_path, "Assets", "Textures", "PBR"))
         os.makedirs(os.path.join(base_path, "Assets", "Textures", "Custom"))
